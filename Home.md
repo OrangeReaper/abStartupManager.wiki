@@ -21,7 +21,7 @@ Killswitch using IPTABLES can be achieved by running the script (below). This sc
 
 The IPTABLES configuration is also saved to ''/etc/iptables.conf''
 
-The script required sudo rights
+The script requires sudo rights
 
 ```
 #!/bin/bash
