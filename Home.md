@@ -15,4 +15,45 @@ This can be done like this...(Ubuntu Desktop, Setup Static Address)
 * *Gateway* to **192.168.1.1** (eg: Address of router)
 * **DNS** to *192.168.1.93, 192.168.1.189* (eg: NordVPN DNS Servers)
 
+# Killswitch using IPTABLES
 
+Killswitch using IPTABLES can be achieved by running the script (below). This script also installs ''iptables-persistent'' and ''netfilter-persistent'' to ensure that IPTABLES config is maintained between reboots. 
+
+The IPTABLES configuration is also saved to ''/etc/iptables.conf''
+
+The script required sudo rights
+
+```
+#!/bin/bash
+echo ''
+echo 'Installing firewall'
+echo '==================='
+#Allow loopback device (internal communication)
+sudo iptables -A INPUT -i lo -j ACCEPT
+sudo iptables -A OUTPUT -o lo -j ACCEPT
+
+#Allow all local traffic.
+sudo iptables -A INPUT -s 192.168.1.0/24 -j ACCEPT
+sudo iptables -A OUTPUT -d 192.168.1.0/24 -j ACCEPT
+
+#Allow VPN establishment
+sudo iptables -A OUTPUT -p udp --dport 1194 -j ACCEPT
+sudo iptables -A INPUT -p udp --sport 1194 -j ACCEPT
+
+#Accept all TUN connections (tun = VPN tunnel)
+sudo iptables -A OUTPUT -o tun+ -j ACCEPT
+sudo iptables -A INPUT -i tun+ -j ACCEPT
+
+#Set default policies to drop all communication unless specifically allowed
+sudo iptables -P INPUT DROP
+sudo iptables -P OUTPUT DROP
+sudo iptables -P FORWARD DROP
+
+#Save the configuration
+sudo iptables-save | sudo tee /etc/iptables.conf
+
+#Setup persistance
+sudo apt install iptables-persistent netfilter-persistent
+```
+
+After performing the above configuration the Ubuntu PC will only be able to connect to the internet through the VPN connection and will be able to access local network.
