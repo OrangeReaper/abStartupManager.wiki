@@ -1,0 +1,15 @@
+authFile=/home/andy/.nordVPN_auth.txt
+beforeShutdownRunInWindow=sudo /home/andy/Scripts/abPreshutdown.sh
+geometry=@ByteArray(\x1\xd9\xd0\xcb\0\x2\0\0\0\0\t\xad\0\0\0x\0\0\t\xf0\0\0\0\xbb\0\0\t\xad\0\0\0x\0\0\t\xf0\0\0\0\xbb\0\0\0\0\0\0\0\0\n\0)
+iconSize=50
+onFirstConnectRunDetached=
+openVPNCmd=sudo /usr/sbin/openvpn
+pollVPNEvery=5000
+recipientEmail=andy.bond@zoho.com
+recipientName=Andy
+shutdownCmd=sudo /home/andy/Scripts/autoshutdown.sh
+smtpPassword=Forget/Bottom//
+smtpServer=smtp.gmail.com
+smtpUser=andy1419@gmail.com
+vpnAlarmAfter=30
+vpnNetworkInterfaceName=tun0
