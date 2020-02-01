@@ -25,6 +25,7 @@ To install *openvpn* execute the following command:
 The "auth-user-pass" file should contain the the following information.
 
 > 1st line of text file:   Enter only your account username
+
 > 2nd line of text file:   Enter only your account password
 
 abStartupManager is intended to run as a normal user but use some commands that require *sudo* rights. the file */etc/sudoers* could be modified to allow the user running abStartupManager the necessary permissions as follows:
