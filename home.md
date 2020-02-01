@@ -1,6 +1,8 @@
 # Concept of use
 
-abStartupManager is targetted for use under Ubuntu. The intent is that it is run at start-up. When first executed abStartupManager will attempt to connect to a VPN using *openvpn*. The User must define a default 'profile' (list of ovpn files) that abStartupManager should use during start-up. abStartupManager will try every connection in the default list until a successful connection is made. When a connection to VPN is successfully made abStartupManager will execute a user defined script (if specified). Thereafter, abStartupManager will monitor the state of the VPN connection; if dropped, abStartupManager will try to reconnect using the next connection in the default list (and cycle through the list until a successful connection is made).
+abStartupManager is targetted for use under Ubuntu. The intent is that it is run at start-up. 
+
+When first executed abStartupManager will attempt to connect to a VPN using *openvpn*. The User must define a default 'profile' (list of ovpn files) that abStartupManager should use during start-up. abStartupManager will try every connection in the default list until a successful connection is made. When a connection to VPN is successfully made abStartupManager will execute a user defined script (if specified). Thereafter, abStartupManager will monitor the state of the VPN connection; if dropped, abStartupManager will try to reconnect using the next connection in the default list (and cycle through the list until a successful connection is made).
 
 abStartupManager works by running certain system programs (including openvpn) but is expected to be executed as a normal user (not super user) accordingly you must setup permissions such that abStartupManager can execute the system programs as required
 
