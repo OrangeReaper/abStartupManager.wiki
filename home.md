@@ -64,7 +64,7 @@ Specify the VPN connection name to look for to determine if VPN connection is al
 
 How often to check if the VPN Connection is alive.
 
-**Recommend this setting is < 10% of vpnAlarmAfter**
+**Recommend this setting is < 20% of vpnAlarmAfter**
 
 ## iconSize (Default=50)
 
