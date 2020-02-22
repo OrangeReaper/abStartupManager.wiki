@@ -56,6 +56,10 @@ On running abStartupManager the user should right click the program icon which a
 
 The user should configure the settings as required for their particular use. The settings are described below
 
+## abortIf (Default="TLS Error,Restart pause")
+
+Comma separated list of strings. If any of these strings appears in the openVPN output then abStartupManager will interpret this as a disconnection event, will disconnect the current connection and try the next connection in the current profile. 
+
 ## vpnNetworkInterfaceName (Default=tun0)
 
 Specify the VPN connection name to look for to determine if VPN connection is alive (or not).
