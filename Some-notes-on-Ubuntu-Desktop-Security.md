@@ -1,5 +1,3 @@
-Welcome to the abStartupManager wiki!
-
 abStartupManager's aim is to ensure VPN Connectivity is maintained; however additional measures are needed to ensure more complete  protection 
 
 # DNS Leaks
