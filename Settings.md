@@ -14,7 +14,7 @@ How often to check if the VPN Connection is alive.
 
 ## pingAddr (Default=8.8.8.8)
 
-Address to ping to find out if VPN is connected (**Must be inaccessible when VPN is disconnected.** Use firewall (or iptables) to block access to internet except through VPN Tunnel.)
+Address to ping to find out if VPN is connected (**Must be inaccessible when VPN is disconnected.** Use firewall (or iptables) to block access to internet except through VPN Tunnel. [Example Here](https://github.com/OrangeReaper/abStartupManager/wiki/Some-notes-on-Ubuntu-Desktop-Security))
 
 **Recommend this setting is < 20% of vpnAlarmAfter**
 
