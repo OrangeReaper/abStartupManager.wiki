@@ -56,7 +56,7 @@ On running abStartupManager the user should right click the program icon which a
 
 The user should configure the settings as required for their particular use. The settings are described below
 
-## abortIf (Default="TLS Error,Restart pause")
+## abortIf (Default="TLS Error,Restart pause") **TO BE REMOVED**
 
 Comma separated list of strings. If any of these strings appears in the openVPN output then abStartupManager will interpret this as a disconnection event, will disconnect the current connection and try the next connection in the current profile. 
 
@@ -68,13 +68,17 @@ Specify the VPN connection name to look for to determine if VPN connection is al
 
 How often to check if the VPN Connection is alive.
 
+## pingAddr (Default=8.8.8.8)
+
+Address to ping to find out if VPN is connected (**Must be inaccessible when VPN is disconnected.** Use firewall (or iptables) to block access to internet except through VPN Tunnel.)
+
 **Recommend this setting is < 20% of vpnAlarmAfter**
 
 ## iconSize (Default=50)
 
 The size of the icon displayed on the screen.
 
-## vpnAlarmAfter (Default=30seconds)
+## vpnAlarmAfter (Default=30seconds)  **TO BE REMOVED**
 
 Timeout value. If VPN remains unconnected for this time then give up on the current ovpn file and try another.
 
