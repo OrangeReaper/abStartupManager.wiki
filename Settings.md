@@ -1,5 +1,3 @@
-# Settings
-
 The user should configure the settings as required for their particular use. The settings are described below
 
 ## abortIf (Default="TLS Error,Restart pause") **TO BE REMOVED**
