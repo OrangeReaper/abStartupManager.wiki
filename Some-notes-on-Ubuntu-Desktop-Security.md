@@ -11,13 +11,11 @@ This can be done like this...(Ubuntu Desktop, Setup Static Address)
 * *Address* to **192.168.1.113** (eg, as required)
 * *Netmask* to **255.255.255.0**, and
 * *Gateway* to **192.168.1.1** (eg: Address of router)
-* **DNS** to *192.168.1.93, 192.168.1.189* (eg: NordVPN DNS Servers)
+* **DNS** to *103.86.96.100, 103.86.99.100* (eg: NordVPN DNS Servers)
 
 # Killswitch using IPTABLES
 
 Killswitch using IPTABLES can be achieved by running the script (below). This script also installs ''iptables-persistent'' and ''netfilter-persistent'' to ensure that IPTABLES config is maintained between reboots. 
-
-The IPTABLES configuration is also saved to ''/etc/iptables.conf''
 
 The script requires sudo rights
 
@@ -37,6 +35,9 @@ sudo iptables -A OUTPUT -d 192.168.1.0/24 -j ACCEPT
 #Allow VPN establishment
 sudo iptables -A OUTPUT -p udp --dport 1194 -j ACCEPT
 sudo iptables -A INPUT -p udp --sport 1194 -j ACCEPT
+#Uncomment next two lines to enable VPN via TCP
+#sudo iptables -A OUTPUT -p tcp --dport 443 -j ACCEPT
+#sudo iptables -A INPUT -p tcp --sport 443 -j ACCEPT
 
 #Accept all TUN connections (tun = VPN tunnel)
 sudo iptables -A OUTPUT -o tun+ -j ACCEPT
@@ -48,7 +49,8 @@ sudo iptables -P OUTPUT DROP
 sudo iptables -P FORWARD DROP
 
 #Save the configuration
-sudo iptables-save | sudo tee /etc/iptables.conf
+sudo iptables-save > /etc/iptables/rules.v4
+sudo ip6tables-save > /etc/iptables/rules.v6
 
 #Setup persistance
 sudo apt install iptables-persistent netfilter-persistent
